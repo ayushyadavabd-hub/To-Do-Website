@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TaskFlow - ToDo App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="app-header">
+        <p class="eyebrow">Daily planner</p>
+        <h1>TaskFlow</h1>
+        <p class="subtitle">Plan clearly. Finish confidently.</p>
+      </header>
+
+      <section class="panel input-panel">
+        <form id="todoForm" class="todo-form" autocomplete="off">
+          <div class="field-grow">
+            <label for="taskInput">Task</label>
+            <input
+              id="taskInput"
+              type="text"
+              placeholder="Write a task and press Add"
+              maxlength="120"
+              required
+            />
+          </div>
+
+          <div class="field-priority">
+            <label for="prioritySelect">Priority</label>
+            <select id="prioritySelect">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Add Task</button>
+        </form>
+      </section>
+
+      <section class="panel controls-panel">
+        <div class="search-wrap">
+          <label for="searchInput">Search</label>
+          <input id="searchInput" type="text" placeholder="Search tasks" />
+        </div>
+
+        <div class="filters" role="tablist" aria-label="Task filters">
+          <button class="btn btn-chip active" data-filter="all" type="button">
+            All
+          </button>
+          <button class="btn btn-chip" data-filter="active" type="button">
+            Active
+          </button>
+          <button class="btn btn-chip" data-filter="completed" type="button">
+            Completed
+          </button>
+        </div>
+
+        <div class="sort-wrap">
+          <label for="sortSelect">Sort</label>
+          <select id="sortSelect">
+            <option value="newest" selected>Newest</option>
+            <option value="oldest">Oldest</option>
+            <option value="priority">Priority</option>
+            <option value="az">A-Z</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="panel list-panel">
+        <ul id="todoList" class="todo-list" aria-live="polite"></ul>
+        <p id="emptyState" class="empty-state">
+          No tasks yet. Add your first task.
+        </p>
+      </section>
+
+      <section class="panel footer-panel">
+        <div id="stats" class="stats">0 total | 0 active | 0 completed</div>
+        <div class="actions">
+          <button
+            id="clearCompletedBtn"
+            class="btn btn-secondary"
+            type="button"
+          >
+            Clear Completed
+          </button>
+          <button id="clearAllBtn" class="btn btn-danger" type="button">
+            Clear All
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
